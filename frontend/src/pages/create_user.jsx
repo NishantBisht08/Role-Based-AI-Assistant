@@ -68,7 +68,7 @@ function CreateUser() {
     return (
         <AuthCard
             title="Create User"
-            subtitle="Add a new employee to the Novaris platform."
+            subtitle="Add a new employee to the Baymax platform."
             footer={
                 <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
                     Back to Dashboard

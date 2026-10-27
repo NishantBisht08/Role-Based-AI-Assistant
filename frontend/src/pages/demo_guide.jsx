@@ -31,9 +31,9 @@ function DemoGuide() {
         <PageContainer>
             <section className="hero" style={{ marginLeft: "calc(50% - 50vw)", marginRight: "calc(50% - 50vw)" }}>
                 <span className="hero__badge">Guided Product Tour</span>
-                <h1>How to Explore Novaris</h1>
+                <h1>How to Explore Baymax</h1>
                 <p className="hero__subtitle">
-                    Novaris is an Enterprise Knowledge Platform. Use this guide to
+                    Baymax is an Enterprise Knowledge Platform. Use this guide to
                     demonstrate secure login, role-based document access, and AI answers
                     grounded in authorized company knowledge.
                 </p>

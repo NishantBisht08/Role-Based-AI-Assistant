@@ -42,8 +42,8 @@ function Navbar() {
             <div className="navbar__inner">
                 {/* Brand */}
                 <NavLink to="/" className="navbar__brand">
-                    <span className="navbar__brand-icon">N</span>
-                    Novaris
+                    <span className="navbar__brand-icon">B</span>
+                    Baymax
                 </NavLink>
 
                 {/* Navigation links */}

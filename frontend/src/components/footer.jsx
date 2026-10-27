@@ -12,7 +12,7 @@ function Footer() {
             <div className="footer__inner">
                 {/* Easter egg: brand hover */}
                 <div className="footer__brand">
-                    <span className="footer__default">Novaris</span>
+                    <span className="footer__default">Baymax</span>
                     <span className="footer__hover">Beware! AI is listening 👀</span>
                 </div>
 

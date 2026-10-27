@@ -47,7 +47,7 @@ function AboutAuthor() {
                             Built by <strong>Siddharth Jain</strong> &amp; <strong>Nishant Bisht</strong>
                             <br />
                             <span className="text-muted">
-                                Novaris — where enterprise security meets intelligent search.
+                                Baymax — where enterprise security meets intelligent search.
                             </span>
                         </p>
                     </Card>

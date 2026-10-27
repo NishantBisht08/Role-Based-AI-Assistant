@@ -124,7 +124,7 @@ function Chat() {
         <div className="chat-page">
             {/* Header with project title and example questions */}
             <div className="chat-header">
-                <h2>Novaris</h2>
+                <h2>Baymax</h2>
                 <Button
                     variant="secondary"
                     size="sm"

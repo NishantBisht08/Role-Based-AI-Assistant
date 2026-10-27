@@ -42,7 +42,7 @@ function Login() {
     return (
         <AuthCard
             title="Welcome Back"
-            subtitle="Sign in to Novaris using your Employee ID and password."
+            subtitle="Sign in to Baymax using your Employee ID and password."
             footer={
                 <>
                     First time here?{" "}

@@ -66,7 +66,7 @@ function About() {
         Enterprise AI Platform
     </span>
 
-    <h1>About Novaris</h1>
+    <h1>About Baymax</h1>
 
     <p className="hero__subtitle">
         Secure, role-aware AI assistant built for organizations using
@@ -107,16 +107,16 @@ function About() {
         <Card
             icon="💡"
             title="The Solution"
-            description="Novaris combines Role-Based Access Control with Retrieval-Augmented Generation, allowing employees to ask natural-language questions while ensuring responses are generated only from documents they are authorized to access."
+            description="Baymax combines Role-Based Access Control with Retrieval-Augmented Generation, allowing employees to ask natural-language questions while ensuring responses are generated only from documents they are authorized to access."
         />
 
     </div>
 </section>
 
-                {/* How Novaris Works — horizontal flow */}
+                {/* How Baymax Works — horizontal flow */}
                 <section className="section">
                     <div className="section-header">
-                        <h2>How Novaris Works</h2>
+                        <h2>How Baymax Works</h2>
                     </div>
                     <div className="about-flow">
                         {flowSteps.map((step, index) => (
@@ -162,7 +162,7 @@ function About() {
                 <section className="section">
                     <div className="section-header">
                         <h2>Security</h2>
-                        <p>Enterprise-grade security that differentiates Novaris from typical student projects.</p>
+                        <p>Enterprise-grade security that differentiates Baymax from typical student projects.</p>
                     </div>
                     <div className="card-grid">
                         {securityFeatures.map((feature) => (
@@ -187,7 +187,7 @@ function About() {
                             chunks and then generates answers grounded in that specific context.
                         </p>
                         <p style={{ marginTop: "1rem" }}>
-                            This means Novaris can answer questions about your company's quarterly
+                            This means Baymax can answer questions about your company's quarterly
                             financial reports, HR policies, or engineering standards — with answers
                             sourced directly from authorized documents, not hallucinated from public data.
                         </p>

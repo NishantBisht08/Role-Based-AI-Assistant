@@ -47,7 +47,7 @@ function Dataset() {
         <PageContainer wide>
             <div className="section-header">
                 <h2>Dataset</h2>
-                <p>This is the complete dataset used in Novaris.</p>
+                <p>This is the complete dataset used in Baymax.</p>
             </div>
 
             {loading ? (
