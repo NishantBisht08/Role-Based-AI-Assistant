@@ -57,9 +57,6 @@ app.add_middleware(
 
 ALLOWED_ROLES = {"admin", "hr", "engineering", "employee", "marketing", "finance", "c-level"} #List for allowed folders
 
-
-   
-
 # ── Public Dataset Endpoint ───────────────────────────────────────────────────
 # Returns metadata for every document in the dataset.
 # This endpoint is public and is used by the Home page Dataset Viewer.
