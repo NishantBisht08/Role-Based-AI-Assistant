@@ -1,8 +1,8 @@
 import os
 import psycopg2
-from passlib.context import CryptContext
+import bcrypt
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Raw bcrypt used directly (passlib removed due to bcrypt v4+ incompatibility)
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
@@ -13,8 +13,10 @@ else:
 
 cur = conn.cursor()
 
-# Drop table to ensure old Argon2 hashes are wiped and replaced by Bcrypt
-cur.execute("DROP TABLE IF EXISTS users CASCADE;")
+# Optional clean reset (only runs when RESET_DB=true)
+# Only wipe users if explicitly requested via RESET_DB=true
+if os.getenv("RESET_DB", "").lower() == "true":
+    cur.execute("DROP TABLE IF EXISTS users CASCADE;")
 
 # Create table if it doesn't exist
 cur.execute("""
@@ -44,7 +46,7 @@ users = [
 ]
 
 for emp_id, name, password, role in users:
-    hashed = pwd_context.hash(password)
+    hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
     cur.execute("""
         INSERT INTO users (emp_id, name, password_hash, role, failed_attempts, lock_until, lock_count, last_failed_login, refresh_token, refresh_token_expiry, session_start)
         VALUES (%s, %s, %s, %s, 0, 0, 0, 0, '', 0, 0)

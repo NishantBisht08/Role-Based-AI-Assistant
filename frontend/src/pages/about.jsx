@@ -10,15 +10,15 @@ import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 
 const techStack = {
-    Backend: ["FastAPI", "PostgreSQL", "Psycopg2 Pool", "Argon2 Hashing"],
+    Backend: ["FastAPI", "PostgreSQL", "Psycopg2 Pool", "Bcrypt Hashing"],
     Frontend: ["React", "Vite", "React Router", "Axios", "Context API"],
-    Database: ["PostgreSQL", "ChromaDB", "Vector Indexes"],
-    AI: ["LangChain", "Groq API", "Qwen 3.8 27B", "HuggingFace Embeddings"],
+    Database: ["PostgreSQL", "Pinecone Serverless", "Vector Indexes"],
+    AI: ["LangChain", "Groq API", "Qwen 3.8 27B", "FastEmbed (BGE-Small)"],
     Authentication: ["JWT", "Refresh Tokens", "HttpOnly Cookies", "Session Binding"],
 };
 
 const securityFeatures = [
-    { icon: "🔑", title: "Password Hashing", description: "Argon2id hashing protects all stored passwords." },
+    { icon: "🔑", title: "Password Hashing", description: "Salted bcrypt hashing protects all stored passwords." },
     { icon: "🎫", title: "JWT Access Tokens", description: "Short-lived tokens authenticate every protected request." },
     { icon: "🔄", title: "Refresh Tokens", description: "Rotated on every refresh; stored only as SHA-256 hashes." },
     { icon: "🛡️", title: "RBAC", description: "Role-based access enforced before document retrieval." },

@@ -1,23 +1,23 @@
-# Novaris
+# Baymax (FinSolve)
 ### Enterprise Role-Based AI Assistant using Retrieval-Augmented Generation (RAG)
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-Build-purple)
-![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED)
-![AWS EC2](https://img.shields.io/badge/AWS-EC2-FF9900)
-![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E)
-![Caddy](https://img.shields.io/badge/Caddy-HTTPS-blue)
+![Render](https://img.shields.io/badge/Render-Deployment-46E3B7)
+![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599)
+![Pinecone](https://img.shields.io/badge/Pinecone-Vector_DB-000000)
+![Groq](https://img.shields.io/badge/Groq-Qwen_3.8_27B-F55036)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 ---
 
 ## Overview
 
-Novaris is a secure enterprise AI assistant that allows employees to query internal company documents using a Large Language Model while ensuring they only receive information they are authorized to access.
+Baymax (FinSolve) is a secure enterprise AI assistant that allows employees to query internal company documents using a Large Language Model while ensuring they only receive information they are authorized to access.
 
-Unlike a traditional chatbot, Novaris performs **authentication**, **role-based authorization**, and **document retrieval** before generating an AI response. Every answer is produced only from documents that belong to the authenticated user's role.
+Unlike a traditional chatbot, Baymax (FinSolve) performs **authentication**, **role-based authorization**, and **document retrieval** before generating an AI response. Every answer is produced only from documents that belong to the authenticated user's role.
 
 The project demonstrates how modern AI applications can combine secure authentication, Retrieval-Augmented Generation (RAG), and cloud deployment into a single production-ready system.
 
@@ -27,7 +27,7 @@ The project demonstrates how modern AI applications can combine secure authentic
 
 Many AI chatbots can answer questions, but very few demonstrate how AI systems should operate inside an enterprise environment where document security is critical.
 
-Novaris was built to explore questions such as:
+Baymax (FinSolve) was built to explore questions such as:
 
 - How can employees securely interact with company documents?
 - How can AI respect department-level permissions?
@@ -48,8 +48,8 @@ The project focuses on solving these problems while following clean software eng
 - Automatic access token refresh
 - Absolute session expiry
 - Session binding
-- Argon2 password hashing
-- Progressive account lockout
+- Salted bcrypt password hashing (raw `bcrypt`)
+- Progressive account lockout (exponential backoff)
 - Secure logout with session invalidation
 
 ---
@@ -74,17 +74,17 @@ Every AI request is authorized before document retrieval begins, ensuring users 
 
 ### Retrieval-Augmented Generation (RAG)
 
-Novaris implements a complete Retrieval-Augmented Generation pipeline.
+Baymax (FinSolve) implements a complete Retrieval-Augmented Generation pipeline.
 
 The workflow includes:
 
-- Document ingestion
-- Automatic text chunking
-- HuggingFace embeddings
-- ChromaDB vector storage
-- Semantic retrieval using MMR
-- Prompt construction
-- AI response generation using Groq Qwen 3.6 27B
+- Document ingestion (offline via `seed_pinecone.py`)
+- Automatic text chunking (`chunk_size=2000`, `chunk_overlap=200`)
+- FastEmbed local ONNX embeddings (`BAAI/bge-small-en-v1.5`, 384 dims)
+- Pinecone Serverless vector storage (isolated namespace per role)
+- Semantic retrieval using MMR (`fetch_k=30`, `k=10`)
+- Prompt construction with period metadata headers
+- AI response generation using Groq `qwen/qwen3.8-27b` (configurable via `GROQ_MODEL`)
 
 Only authorized documents participate in retrieval.
 
@@ -96,7 +96,7 @@ Only authorized documents participate in retrieval.
 
 <img src="screenshots/image1.png" width="900"/>
 
-A modern landing page introducing Novaris, its core capabilities, platform features, interactive demo guide, and public dataset for visitors to explore without authentication.
+A modern landing page introducing Baymax (FinSolve), its core capabilities, platform features, interactive demo guide, and public dataset for visitors to explore without authentication.
 
 ---
 
@@ -153,7 +153,7 @@ Clickable cards showcasing interesting facts about the platform while demonstrat
 <img src="screenshots/image12.png" width="900"/>
 <img src="screenshots/image.png" width="900"/>
 
-Introduces the developers behind Novaris with a polished team section and project credits.
+Introduces the developers behind Baymax (FinSolve) with a polished team section and project credits.
 
 ---
 
@@ -195,19 +195,20 @@ Business logic is organized into modular components to improve readability and m
 
 ## Cloud Deployment
 
-Novaris has been successfully deployed to AWS.
+Baymax (FinSolve) is deployed on **Render** using the blueprint in `render.yaml`.
 
 Production infrastructure includes:
 
-- AWS EC2
-- Docker
-- Caddy Reverse Proxy
-- HTTPS using Let's Encrypt
-- DuckDNS domain
-- Supabase PostgreSQL
-- Secure environment variable management
+- Render Static Site (React + Vite) with `/api/*` rewrite proxy
+- Render Web Service (FastAPI + Uvicorn, Python 3.11.9)
+- Neon Serverless PostgreSQL (`psycopg2` `SimpleConnectionPool(5, 20)`)
+- Pinecone Serverless (`company-docs`, 384-dim Cosine, role namespaces)
+- Groq API (`qwen/qwen3.8-27b`, configurable via `GROQ_MODEL`)
+- UptimeRobot pinging `GET /keep-alive` to prevent free-tier sleep
 
-The application is accessible securely over HTTPS from any internet-connected device.
+The application is accessible securely over HTTPS:
+- Frontend: `https://finsolve-frontend-wj4o.onrender.com`
+- Backend: `https://finsolve-backend.onrender.com`
 
 ---
 
@@ -215,14 +216,14 @@ The application is accessible securely over HTTPS from any internet-connected de
 
 | Category | Technologies |
 |----------|--------------|
-| **Frontend** | React, Vite, React Router, Axios, Context API |
-| **Backend** | FastAPI, Python |
-| **Authentication** | JWT, HttpOnly Cookies, Argon2 |
-| **Database** | Supabase PostgreSQL |
-| **AI** | Groq Qwen 3.6 27B |
-| **Embeddings** | HuggingFace all-MiniLM-L6-v2 |
-| **Vector Database** | ChromaDB |
-| **Deployment** | Docker, AWS EC2, Caddy, DuckDNS |
+| **Frontend** | React 19, Vite, React Router, Axios, Context API |
+| **Backend** | FastAPI, Uvicorn, Python 3.11.9 |
+| **Authentication** | HS256 JWT (15m), SHA-256 Rotated Refresh Tokens (7d), HttpOnly Cookies, Raw bcrypt |
+| **Database** | Neon PostgreSQL (`psycopg2` Connection Pool) |
+| **AI** | Groq API (`qwen/qwen3.8-27b`, env: `GROQ_MODEL`) |
+| **Embeddings** | FastEmbed (`BAAI/bge-small-en-v1.5`, ONNX, 384d) |
+| **Vector Database** | Pinecone Serverless (`company-docs`, role namespaces) |
+| **Deployment** | Render (Blueprint `render.yaml`), UptimeRobot (`/keep-alive`) |
 | **Version Control** | Git, GitHub |
 
 ---
@@ -230,58 +231,43 @@ The application is accessible securely over HTTPS from any internet-connected de
 ## High-Level Architecture
 
 ```
+User Browser
+    │
+    ▼
+HTTPS → Render Static Site (React + Vite)
+    │    ├── /*      → /index.html (SPA routing)
+    │    └── /api/*  → Render Backend Proxy
+    ▼
+FastAPI Backend (Python 3.11.9)
+    ├── Auth & Session (bcrypt, HS256 JWT, FOR UPDATE rotation)
+    ├── Document Service (public /dataset & RBAC /documents)
+    ├── Neon PostgreSQL (users table, SimpleConnectionPool 5–20)
+    └── RAG Engine (2-layer RBAC + FastEmbed singleton)
+            │
+            ▼
+        Pinecone Serverless (role namespaces, MMR k=10)
+            │
+            ▼
+        Groq API (qwen/qwen3.8-27b, temp=0.2)
+            │
+            ▼
+        Grounded Answer + Sources
 
-User
-│
-▼
-HTTPS
-│
-▼
-DuckDNS
-│
-▼
-AWS EC2
-│
-▼
-Caddy
-│
-├──────────► React Frontend
-│
-▼
-Docker Container
-│
-▼
-FastAPI Backend
-│
-├────────► Authentication
-├────────► Supabase PostgreSQL
-└────────► RAG Engine
-│
-▼
-ChromaDB
-│
-▼
-Groq Qwen 3.6 27B
-│
-▼
-AI Response
-
+UptimeRobot ──► GET /keep-alive ──► Neon (SELECT 1) + Pinecone (stats)
 ```
 
 ---
 
 ## Project Highlights
 
-- Production-ready deployment on AWS EC2
-- Secure enterprise authentication
-- Role-Based Access Control (RBAC)
-- Retrieval-Augmented Generation (RAG)
-- Cloud-hosted PostgreSQL database
-- HTTPS enabled using Caddy and Let's Encrypt
-- Modular FastAPI backend
-- React frontend with centralized API communication
-- Comprehensive project documentation
-- End-to-end manual testing
+- Production-ready deployment on Render
+- Secure enterprise authentication (raw bcrypt, rotating refresh tokens)
+- Role-Based Access Control (RBAC) with isolated Pinecone namespaces
+- Retrieval-Augmented Generation (RAG) with MMR and period metadata headers
+- Neon PostgreSQL with connection pooling and `FOR UPDATE` row locking
+- Automated `/keep-alive` endpoint + UptimeRobot integration
+- Modular FastAPI backend & React frontend with single-flight token refresh
+- End-to-end manual testing (`docs/MANUAL_TESTING.md`)
 
 ---
 
@@ -294,21 +280,21 @@ Role-Based-AI-Assistant/
 
 ├── backend/
 │   ├── auth/
+│   ├── document_service/
 │   ├── rag_engine/
 │   ├── main.py
 │   └── shared_cons.py
 │
 ├── frontend/
 │   ├── src/
-│   ├── public/
-│   └── dist/
+│   └── public/
 │
 ├── data/
-│
 ├── docs/
-│
-├── Dockerfile
-├── .dockerignore
+├── scripts/
+├── init_db.py
+├── seed_pinecone.py
+├── render.yaml
 ├── requirements.txt
 └── README.md
 ```
@@ -369,7 +355,22 @@ Example:
 DATABASE_URL=...
 SECRET_KEY=...
 GROQ_API_KEY=...
+GROQ_MODEL=qwen/qwen3.8-27b
+PINECONE_API_KEY=...
+PINECONE_INDEX_NAME=company-docs
 CLIENT_URL=http://localhost:5173
+```
+
+Initialize the database (safe by default; only drops/resets `users` if `RESET_DB=true`):
+
+```bash
+python init_db.py
+```
+
+Seed the Pinecone index (run once after creating the `company-docs` 384-dim Cosine index):
+
+```bash
+python seed_pinecone.py
 ```
 
 Run the backend
@@ -414,35 +415,25 @@ The application will now be available locally.
 
 ## Deployment
 
-Novaris is deployed using a cloud-native architecture.
+Baymax (FinSolve) is deployed on Render using `render.yaml`.
 
 ### Backend
-
-- AWS EC2
-- Docker
-- Ubuntu 24.04
+- Render Web Service (Python 3.11.9, FastAPI + Uvicorn)
+- Start command: `python init_db.py && uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
 
 ### Frontend
-
 - Production build generated using Vite
-- Served by Caddy
+- Served as a Render Static Site with `/api/*` rewrite to the backend
 
-### Database
+### Database & AI
+- Neon PostgreSQL (users, lockouts, sessions)
+- Pinecone Serverless (`company-docs`, role namespaces)
+- FastEmbed (`BAAI/bge-small-en-v1.5`) + Groq API (`qwen/qwen3.8-27b`)
 
-- Supabase PostgreSQL
-
-### Security
-
-- HTTPS
-- Let's Encrypt SSL certificates
-- HttpOnly cookies
-- Secure environment variables
-
-For the complete deployment process, including Docker, EC2, Caddy, DuckDNS, and HTTPS configuration, see:
-
-```
-docs/DEPLOYMENT.md
-```
+### Security & Uptime
+- HTTPS (managed by Render)
+- HttpOnly, Secure, SameSite=None cookies
+- UptimeRobot hitting `GET /keep-alive`
 
 ---
 
@@ -570,13 +561,13 @@ Special thanks to the communities behind:
 - Vite
 - Docker
 - PostgreSQL
-- Supabase
-- ChromaDB
-- HuggingFace
+- Neon PostgreSQL
+- Pinecone
+- FastEmbed
 - LangChain
 - Groq
-- Caddy
-- AWS
+- Render
+- UptimeRobot
 
 Their tools and documentation made this project possible.
 

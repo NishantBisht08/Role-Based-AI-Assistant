@@ -414,7 +414,8 @@ def ask_ai(request: Request, query: QueryRequest):   #defining the ask endpoint 
     except Exception as e:
         import traceback
         error_details = traceback.format_exc()
-        raise HTTPException(status_code=500, detail=f"Server Error: {str(e)}\n{error_details}")
+        print(f"Ask endpoint error:\n{error_details}")
+        raise HTTPException(status_code=500, detail="An internal error occurred while processing your question.")
     
     
 #When logout endpoint is called
@@ -444,13 +445,9 @@ def logout(request: Request):
                     }
                 )
     
-    response.delete_cookie(
-             key="access_token"
-         )
+    response.delete_cookie(key="access_token", httponly=True, secure=True, samesite="none")
      
-    response.delete_cookie(
-             key="refresh_token"
-         )
+    response.delete_cookie(key="refresh_token", httponly=True, secure=True, samesite="none")
     
     return response 
     
