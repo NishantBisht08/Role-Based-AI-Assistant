@@ -116,7 +116,7 @@ ANSWER:"""
     try:
         client = Groq(api_key=os.getenv("GROQ_API_KEY"))
         response = client.chat.completions.create(
-            model="qwen/qwen3.6-27b",  # LLaMA 70B model on Groq
+            model="qwen/qwen3.8-27b",  # Qwen 3.8 27B model on Groq
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2,    # low = more factual, less creative
             max_tokens=1024,    # max length of the answer (~750 words)

@@ -13,7 +13,7 @@ const techStack = {
     Backend: ["FastAPI", "PostgreSQL", "Psycopg2 Pool", "Argon2 Hashing"],
     Frontend: ["React", "Vite", "React Router", "Axios", "Context API"],
     Database: ["PostgreSQL", "ChromaDB", "Vector Indexes"],
-    AI: ["LangChain", "Groq API", "Qwen 3.6 27B", "HuggingFace Embeddings"],
+    AI: ["LangChain", "Groq API", "Qwen 3.8 27B", "HuggingFace Embeddings"],
     Authentication: ["JWT", "Refresh Tokens", "HttpOnly Cookies", "Session Binding"],
 };
 
