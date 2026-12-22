@@ -61,15 +61,18 @@ def keep_alive():
     results = {"status": "alive"}
     
     # Ping Neon PostgreSQL
+    conn = None
     try:
         conn = connection_pool.getconn()
         cur = conn.cursor()
         cur.execute("SELECT 1;")
         cur.close()
-        connection_pool.putconn(conn)
         results["neon_postgres"] = "awake"
     except Exception as e:
         results["neon_postgres"] = f"error: {str(e)}"
+    finally:
+        if conn is not None:
+            connection_pool.putconn(conn)
         
     # Ping Pinecone
     try:
